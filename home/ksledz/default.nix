@@ -1,4 +1,15 @@
-{ ... }:
+{ pkgs, ... }:
+let
+  loadWorkSshKey = pkgs.writeShellScript "wintix-load-work-ssh-key" ''
+    key="$HOME/.ssh/id_ed25519_work"
+    [[ -f "$key" ]] || exit 0
+
+    export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
+    export SSH_ASKPASS="${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass"
+    export SSH_ASKPASS_REQUIRE=force
+    exec ${pkgs.openssh}/bin/ssh-add "$key" </dev/null
+  '';
+in
 {
   imports = [
     ./work-apps.nix
@@ -23,6 +34,14 @@
       accelerationProfile = "default";
     }
   ];
+
+  xdg.configFile."autostart/wintix-load-work-ssh-key.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Load work SSH key
+    Exec=${loadWorkSshKey}
+    OnlyShowIn=KDE;
+  '';
 
   programs.git.includes = [
     {
