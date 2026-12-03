@@ -16,6 +16,7 @@
     networkmanager-openvpn
   ];
   services.pcscd.enable = true;
+  programs.ssh.startAgent = true;
   services.udev.extraRules = ''
     # Allow members of the local users group to access Huawei HDC devices.
     SUBSYSTEM=="usb", ATTR{idVendor}=="12d1", ATTR{idProduct}=="5000", GROUP="users", MODE="0660"
