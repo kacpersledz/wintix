@@ -65,7 +65,7 @@ grep -q 'name = Work User' "$root/home/.config/wintix/git-work.inc"
 work_inc="$root/home/.config/wintix/git-work.inc"
 personal_inc="$root/home/.config/wintix/git-personal.inc"
 [[ $(git config --file "$work_inc" --get gpg.format) == ssh ]]
-[[ $(git config --file "$work_inc" --get user.signingkey) == '~/.ssh/id_ed25519_work.pub' ]]
+[[ $(git config --file "$work_inc" --get user.signingkey) == "$root/home/.ssh/id_ed25519_work.pub" ]]
 [[ $(git config --file "$work_inc" --get commit.gpgsign) == true ]]
 if git config --file "$personal_inc" --get-regexp '^(gpg\.format|user\.signingkey|commit\.gpgsign)$'; then
   printf 'Personal Git profile unexpectedly enables commit signing\n' >&2

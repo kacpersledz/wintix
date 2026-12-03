@@ -63,7 +63,7 @@ write_identity() {
   git config --file "$tmp" core.sshCommand "ssh -i \"\$HOME/.ssh/${key##*/}\" -o IdentitiesOnly=yes"
   if [[ $path == "$work_config" ]]; then
     git config --file "$tmp" gpg.format ssh
-    git config --file "$tmp" user.signingkey "~/.ssh/${key##*/}.pub"
+    git config --file "$tmp" user.signingkey "$key.pub"
     git config --file "$tmp" commit.gpgsign true
   fi
   chmod 0600 -- "$tmp"
