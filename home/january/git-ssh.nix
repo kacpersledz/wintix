@@ -10,6 +10,12 @@
     IdentitiesOnly = true;
     IdentityFile = config.sops.secrets.wintix-github-ssh.path;
   };
+  programs.ssh.settings."malina-test malina-test.home malina-test.local" = {
+    HostName = "malina-test.home";
+    User = "january";
+    IdentitiesOnly = true;
+    IdentityFile = "~/.ssh/malina";
+  };
   sops = {
     age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
     defaultSopsFile = ../../secrets/github-ssh-key.yaml;
