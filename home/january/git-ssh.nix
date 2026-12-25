@@ -16,6 +16,12 @@
     IdentitiesOnly = true;
     IdentityFile = "~/.ssh/malina";
   };
+  programs.ssh.settings."malina malina.home" = {
+    HostName = "malina.home";
+    User = "january";
+    IdentitiesOnly = true;
+    IdentityFile = "~/.ssh/malina";
+  };
   sops = {
     age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
     defaultSopsFile = ../../secrets/github-ssh-key.yaml;
